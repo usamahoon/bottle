@@ -4,161 +4,265 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Bottleneck Calculator: Check Your CPU & GPU Performance</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <title>Bottleneck Calculator: Free CPU &amp; GPU Bottleneck Check</title>
     <meta name="description"
-        content="Calculate PC bottlenecks and find out if your CPU, GPU, or RAM is holding your system back. Discover expert tips to optimize your build for gaming and productivity.">
+        content="Free PC bottleneck calculator: pick your CPU, GPU, RAM and resolution to see which part limits FPS at 1080p, 1440p or 4K, with upgrade advice.">
+    <link rel="canonical" href="https://getbottleneck.netlify.app/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#07090b">
+    <meta name="author" content="PC Bottleneck Guide Editorial Team">
 
-    <!-- Technical & On-Page SEO -->
-    <link rel="canonical" href="https://getbottleneck.netlify.app/" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="keywords"
-        content="bottleneck calculator, pc bottleneck, cpu bottleneck, gpu bottleneck, pc build optimizer, gaming frame rate, computer bottleneck test">
+    <script>document.documentElement.classList.add("js");</script>
 
-    <!-- Open Graph (Facebook, LinkedIn) -->
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="PC Bottleneck Calculator: Check Your CPU & GPU Match" />
+    <!-- Open Graph -->
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PC Bottleneck Guide">
+    <meta property="og:title" content="Bottleneck Calculator: Is Your CPU or GPU Holding You Back?">
     <meta property="og:description"
-        content="Calculate PC bottlenecks and find out if your CPU, GPU, or RAM is holding your system back. Discover expert tips to optimize your build." />
-    <meta property="og:url" content="https://getbottleneck.netlify.app/" />
-    <meta property="og:site_name" content="PC Bottleneck Guide" />
-    <meta property="og:image" content="https://getbottleneck.netlify.app/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+        content="Compare your CPU and GPU at 1080p, 1440p or 4K, see the limiting part, and get a concrete upgrade path.">
+    <meta property="og:url" content="https://getbottleneck.netlify.app/">
+    <meta property="og:image" content="https://getbottleneck.netlify.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="PC Bottleneck Calculator: CPU vs GPU balance check">
 
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PC Bottleneck Calculator: Check Your CPU & GPU Match" />
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bottleneck Calculator: Is Your CPU or GPU Holding You Back?">
     <meta name="twitter:description"
-        content="Calculate PC bottlenecks and find out if your CPU, GPU, or RAM is holding your system back." />
-    <meta name="twitter:image" content="https://getbottleneck.netlify.app/twitter-image.jpg" />
+        content="Compare your CPU and GPU at 1080p, 1440p or 4K, see the limiting part, and get a concrete upgrade path.">
+    <meta name="twitter:image" content="https://getbottleneck.netlify.app/og-image.png">
 
-    <!-- Structured Data for FAQ E-E-A-T SEO -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <!-- Fonts: preconnect so the font request does not delay first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+
+    <!--
+      Google AdSense: paste your own publisher ID and uncomment AFTER the site is
+      approved (or when you submit it for review), then change <body class="ads-off">
+      to <body class="ads-on"> so the reserved ad space appears.
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUBLISHER_ID" crossorigin="anonymous"></script>
+    -->
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
+      "@graph": [
         {
-          "@type": "Question",
-          "name": "What is a bottleneck in PC performance?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A bottleneck occurs when the performance of an entire computer system is severely limited by a single component, most commonly the CPU or GPU."
-          }
+          "@type": "Organization",
+          "@id": "https://getbottleneck.netlify.app/#organization",
+          "name": "PC Bottleneck Guide",
+          "url": "https://getbottleneck.netlify.app/",
+          "logo": "https://getbottleneck.netlify.app/apple-touch-icon.png"
         },
         {
-          "@type": "Question",
-          "name": "Should I upgrade my CPU or GPU first?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "If you experience high CPU usage and low GPU usage, upgrade the CPU. If your GPU hits 100% while your CPU has plenty of overhead, upgrading the GPU will yield the most benefit."
-          }
+          "@type": "WebSite",
+          "@id": "https://getbottleneck.netlify.app/#website",
+          "url": "https://getbottleneck.netlify.app/",
+          "name": "PC Bottleneck Guide",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://getbottleneck.netlify.app/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://getbottleneck.netlify.app/#webpage",
+          "url": "https://getbottleneck.netlify.app/",
+          "name": "Bottleneck Calculator: Free CPU & GPU Bottleneck Check",
+          "description": "Free PC bottleneck calculator: pick your CPU, GPU, RAM and resolution to see which part limits FPS at 1080p, 1440p or 4K, with upgrade advice.",
+          "isPartOf": { "@id": "https://getbottleneck.netlify.app/#website" },
+          "about": { "@id": "https://getbottleneck.netlify.app/#app" },
+          "breadcrumb": { "@id": "https://getbottleneck.netlify.app/#breadcrumb" },
+          "primaryImageOfPage": "https://getbottleneck.netlify.app/og-image.png",
+          "datePublished": "2026-02-26",
+          "dateModified": "2026-12-08",
+          "author": { "@id": "https://getbottleneck.netlify.app/#organization" },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://getbottleneck.netlify.app/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Bottleneck Calculator",
+              "item": "https://getbottleneck.netlify.app/"
+            }
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://getbottleneck.netlify.app/#app",
+          "name": "PC Bottleneck Calculator",
+          "url": "https://getbottleneck.netlify.app/",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript. Works in all modern browsers.",
+          "description": "Estimates whether a CPU or GPU limits performance for a chosen resolution and workload, and suggests the upgrade that restores balance.",
+          "featureList": [
+            "CPU vs GPU bottleneck percentage",
+            "1080p, 1440p, ultrawide and 4K resolution scaling",
+            "Gaming, productivity and general-use modes",
+            "RAM capacity and VRAM warnings",
+            "Upgrade suggestions that balance the pairing"
+          ],
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "publisher": { "@id": "https://getbottleneck.netlify.app/#organization" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://getbottleneck.netlify.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a good bottleneck percentage?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Anything under 10% is a well-matched pairing, and the lean will change from game to game. Between 10% and 20%, one part leaves noticeable performance unused, but the PC remains perfectly usable. Above 20%, you are paying for capability you cannot use, and the limiting component is the right place to spend your next upgrade budget." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is a 0% bottleneck possible?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No. Every frame is limited by something: the CPU preparing game logic and draw calls, the GPU rendering pixels, memory, or a frame-rate cap. The limiter also changes from scene to scene. A result near zero means the two parts are closely matched on average, not that neither will ever hold the other back." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is it better to be CPU-bound or GPU-bound?",
+              "acceptedAnswer": { "@type": "Answer", "text": "For gaming, GPU-bound is better. When the graphics card is the limit, frame times stay even and you can trade visual settings or DLSS/FSR upscaling for FPS. A CPU limit tends to cause uneven frame time pacing, lower 1% lows and stutter in busy scenes, and lowering graphics settings barely helps." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does a higher resolution reduce a CPU bottleneck?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Moving from 1080p to 1440p or 4K multiplies the pixels the GPU must render each frame, while the CPU's work per frame stays roughly the same. The GPU therefore becomes the limiter at a lower frame rate. Your FPS does not rise; the CPU simply stops being the part holding it back." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can RAM cause a bottleneck?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. Too little capacity forces the system to page to storage, which causes severe stutter; 16GB is the gaming baseline and 32GB suits newer games and creative work. Running a single stick, or leaving XMP or EXPO disabled, also slows the CPU by cutting bandwidth and raising latency, which lowers 1% lows." }
+            },
+            {
+              "@type": "Question",
+              "name": "How accurate is a bottleneck calculator?",
+              "acceptedAnswer": { "@type": "Answer", "text": "It is an estimate. Our tool compares averaged performance indices for each CPU and GPU, scaled by resolution and workload, so it reliably flags large mismatches. It cannot know your specific game, settings, cooling or background apps. For an exact answer, monitor GPU load and frame times in the games you actually play." }
+            }
+          ]
         }
       ]
     }
     </script>
 </head>
 
-<body id="top">
-    <div class="background-effects">
+<body id="top" class="ads-off">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="background-effects" aria-hidden="true">
         <div class="glow-orb orb-1"></div>
         <div class="glow-orb orb-2"></div>
         <div class="glow-orb orb-3"></div>
     </div>
 
-    <header class="site-header glass-nav">
+    <header class="site-header">
         <div class="nav-container">
-            <a href="#top" class="logo">PC<span class="highlight">Bottleneck</span>Guide</a>
+            <a href="/" class="logo" aria-label="PC Bottleneck Guide home">PC<span class="highlight">Bottleneck</span>Guide</a>
 
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <button class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
                 <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"
-                    stroke-linecap="round" stroke-linejoin="round">
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                 </svg>
             </button>
 
-            <nav class="main-nav" id="main-nav">
+            <nav class="main-nav" id="main-nav" aria-label="Main">
                 <a href="#calculator">Calculator</a>
-                <a href="#interpretation">Results Guide</a>
-                <a href="#bottlenecks">Hardware Bottlenecks</a>
+                <a href="#interpretation">Reading Results</a>
+                <a href="#methodology">How It Works</a>
                 <a href="#builds">PC Builds</a>
+                <a href="#faq">FAQ</a>
+                <a href="/about.html">About</a>
             </nav>
         </div>
     </header>
 
-    <div class="page-container">
+    <main id="main" class="page-container">
 
-        <!-- Hero & Calculator Section -->
-        <section id="calculator" class="hero-section">
-            <div class="hero-text reveal">
-                <h1>PC Bottleneck <span class="highlight">Calculator</span>: Check Your CPU & GPU Performance</h1>
-                <p>Select your components below to reveal performance gaps, utilization limits, and exactly what
-                    hardware is holding your system back.</p>
+        <!-- Hero & Calculator -->
+        <section id="calculator" class="hero-section" aria-labelledby="page-title">
+            <div class="hero-text">
+                <h1 id="page-title">PC Bottleneck <span class="highlight">Calculator</span></h1>
+                <p>Check whether your CPU or GPU is holding back your build at 1080p, 1440p or 4K. Pick your parts
+                    to see the bottleneck percentage, estimated component load, and the upgrade that would actually
+                    raise your frame rate.</p>
             </div>
 
-            <main class="calculator-card glass-panel reveal">
-                <div class="input-grid">
-                    <!-- Row 1 -->
-                    <div class="input-field">
-                        <label for="cpu-select">Processor (CPU)</label>
-                        <select id="cpu-select" class="custom-select">
-                            <option value="" disabled selected>Select a CPU</option>
-                        </select>
+            <div class="calculator-card glass-panel">
+                <form id="calc-form" novalidate>
+                    <div class="input-grid">
+                        <div class="input-field">
+                            <label for="cpu-select">Processor (CPU)</label>
+                            <select id="cpu-select" class="custom-select" required>
+                                <option value="" disabled selected>Select a CPU</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="gpu-select">Graphics Card (GPU)</label>
+                            <select id="gpu-select" class="custom-select" required>
+                                <option value="" disabled selected>Select a GPU</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="ram-select">System Memory (RAM)</label>
+                            <select id="ram-select" class="custom-select">
+                                <option value="8">8GB</option>
+                                <option value="16" selected>16GB</option>
+                                <option value="32">32GB</option>
+                                <option value="64">64GB or more</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <label for="resolution-select">Screen Resolution</label>
+                            <select id="resolution-select" class="custom-select">
+                                <option value="1080">1920 × 1080 (1080p)</option>
+                                <option value="1440" selected>2560 × 1440 (1440p)</option>
+                                <option value="uw1440">3440 × 1440 (Ultrawide)</option>
+                                <option value="2160">3840 × 2160 (4K)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field full-width">
+                            <label for="purpose-select">Primary Purpose</label>
+                            <select id="purpose-select" class="custom-select">
+                                <option value="gaming" selected>Gaming (focus on FPS)</option>
+                                <option value="productivity">Productivity (video editing, 3D rendering, code)</option>
+                                <option value="general">General use &amp; browsing</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div class="input-field">
-                        <label for="gpu-select">Graphics Card (GPU)</label>
-                        <select id="gpu-select" class="custom-select">
-                            <option value="" disabled selected>Select a GPU</option>
-                        </select>
-                    </div>
+                    <p id="form-error" class="form-error" role="alert" hidden></p>
+                    <button id="calculate-btn" type="submit" class="primary-btn">Calculate Bottleneck</button>
+                    <noscript>
+                        <p class="form-error">The calculator needs JavaScript. The guide below works without it.</p>
+                    </noscript>
+                </form>
 
-                    <!-- Row 2 -->
-                    <div class="input-field">
-                        <label for="ram-select">System Memory (RAM)</label>
-                        <select id="ram-select" class="custom-select">
-                            <option value="8">8GB DDR4/DDR5</option>
-                            <option value="16" selected>16GB DDR4/DDR5</option>
-                            <option value="32">32GB DDR4/DDR5</option>
-                            <option value="64">64GB+ DDR4/DDR5</option>
-                        </select>
-                    </div>
-
-                    <div class="input-field">
-                        <label for="resolution-select">Screen Resolution</label>
-                        <select id="resolution-select" class="custom-select">
-                            <option value="1080">1920 x 1080 (1080p)</option>
-                            <option value="1440" selected>2560 x 1440 (1440p)</option>
-                            <option value="2160">3840 x 2160 (4K)</option>
-                        </select>
-                    </div>
-
-                    <!-- Row 3 -->
-                    <div class="input-field full-width">
-                        <label for="purpose-select">Primary Purpose</label>
-                        <select id="purpose-select" class="custom-select">
-                            <option value="gaming" selected>Gaming (Focus on FPS)</option>
-                            <option value="productivity">Productivity (Video Editing, Rendering)</option>
-                            <option value="general">General Use & Browsing</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button id="calculate-btn" class="primary-btn mt-4">Calculate Performance Match</button>
-
-                <div id="results-section" class="results-container hidden">
-                    <div class="result-header">
-                        <h2>Analysis <span class="highlight">Result</span></h2>
-                    </div>
+                <section id="results-section" class="results-container" tabindex="-1" aria-live="polite"
+                    aria-labelledby="results-heading" hidden>
+                    <h2 id="results-heading" class="result-header">Your <span class="highlight">Result</span></h2>
+                    <p id="diagnosis-summary" class="diagnosis-summary"></p>
 
                     <div class="bottleneck-display">
                         <div class="score-circle">
-                            <svg viewBox="0 0 36 36" class="circular-chart">
+                            <svg viewBox="0 0 36 36" class="circular-chart" role="img" aria-labelledby="bottleneck-percentage">
                                 <path class="circle-bg"
                                     d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
                                 <path class="circle" id="bottleneck-circle" stroke-dasharray="0, 100"
@@ -169,401 +273,452 @@
                     </div>
 
                     <div class="diagnosis">
-                        <h3 id="diagnosis-title">Perfect Match</h3>
-                        <p id="diagnosis-text">Your components are working great together.</p>
-                        <div id="ram-diagnosis" class="ram-warning hidden"></div>
+                        <h3 id="diagnosis-title">Well-Matched Pairing</h3>
+                        <p id="diagnosis-lean" class="diagnosis-lean"></p>
+                        <p id="diagnosis-text"></p>
+                        <div id="ram-diagnosis" class="notes" hidden></div>
                     </div>
 
                     <div class="component-bars">
                         <div class="bar-group">
                             <div class="bar-label">
-                                <span>CPU Utilization</span>
-                                <span id="cpu-util-val">100%</span>
+                                <span>Estimated CPU load</span>
+                                <span id="cpu-util-val">0%</span>
                             </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" id="cpu-bar" style="width: 100%;"></div>
+                            <div class="progress-bar-bg" role="progressbar" aria-label="Estimated CPU load"
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div class="progress-bar-fill" id="cpu-bar"></div>
                             </div>
                         </div>
                         <div class="bar-group">
                             <div class="bar-label">
-                                <span>GPU Utilization</span>
-                                <span id="gpu-util-val">100%</span>
+                                <span>Estimated GPU load</span>
+                                <span id="gpu-util-val">0%</span>
                             </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" id="gpu-bar" style="width: 100%;"></div>
+                            <div class="progress-bar-bg" role="progressbar" aria-label="Estimated GPU load"
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div class="progress-bar-fill" id="gpu-bar"></div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </main>
+
+                    <div class="result-extras">
+                        <div class="res-compare">
+                            <h4>Same pairing at other resolutions</h4>
+                            <table class="data-table compact">
+                                <thead>
+                                    <tr><th scope="col">Resolution</th><th scope="col">Limit</th><th scope="col" class="num">Gap</th></tr>
+                                </thead>
+                                <tbody id="res-table-body"></tbody>
+                            </table>
+                        </div>
+                        <div id="upgrade-suggestions" class="upgrade-suggestions" hidden></div>
+                    </div>
+
+                    <p class="result-disclaimer">Estimates are based on averaged benchmark indices, not a specific
+                        game. <a href="/methodology.html">See how the numbers are calculated</a>.</p>
+                </section>
+            </div>
         </section>
 
-        <!-- SEO Content Sections -->
+        <!-- Editorial content -->
         <div class="content-wrapper">
 
-            <section id="interpretation" class="article-section glass-panel reveal">
-                <h2>How to Interpret Your Bottleneck Calculator Results</h2>
-                <div class="article-content">
-                    <p>Once you've run the calculator above, you'll receive a percentage. Here is exactly what those
-                        numbers mean for your PC's real-world performance.</p>
+            <aside class="byline-box glass-panel" aria-label="About this guide">
+                <div class="byline-avatar" aria-hidden="true">PB</div>
+                <div class="byline-body">
+                    <p class="byline-name">Written by the <a href="/about.html">PC Bottleneck Guide Editorial Team</a></p>
+                    <p class="byline-role">PC hardware analysis &amp; benchmark data review</p>
+                    <p class="byline-meta">
+                        Published <time datetime="2026-02-26">February 26, 2026</time> ·
+                        Last updated <time datetime="2026-12-08">December 8, 2026</time> ·
+                        Component data reviewed <time datetime="2026-12-08">December 2026</time>
+                    </p>
+                </div>
+            </aside>
 
-                    <h3>Understanding Your Bottleneck Percentage</h3>
+            <section id="interpretation" class="article-section glass-panel reveal" aria-labelledby="h-interpretation">
+                <h2 id="h-interpretation">How to Read Your Bottleneck Result (and What to Do Next)</h2>
+                <div class="article-content">
+                    <p>The percentage is the gap between what your CPU can prepare and what your GPU can render at the
+                        selected resolution. A 25% CPU bottleneck means the graphics card could deliver roughly a
+                        quarter more frames if the processor kept up. The direction matters as much as the number,
+                        so every result names the limiting component.</p>
+
+                    <div class="band-grid" id="upgrade-advice">
+                        <div class="band band-fine">
+                            <h3>Under 10%: Well matched</h3>
+                            <p>No upgrade needed for balance. The lean will flip between CPU and GPU depending on the
+                                game and scene. Spend money on the part that matches your goals instead: a higher
+                                refresh-rate monitor, more storage, or quieter cooling.</p>
+                        </div>
+                        <div class="band band-moderate">
+                            <h3>10–20%: Moderate</h3>
+                            <p>Usable, with some performance left unused. If you are <strong>GPU-bound</strong>,
+                                enable DLSS, FSR or XeSS upscaling or drop one quality preset. If you are
+                                <strong>CPU-bound</strong>, raise resolution or turn on ray tracing to use the idle GPU
+                                capacity, and confirm XMP/EXPO and dual-channel memory are active.</p>
+                        </div>
+                        <div class="band band-severe">
+                            <h3>Over 20%: Significant</h3>
+                            <p>Upgrade the limiting part first. Upgrading the other one will not raise FPS. For a
+                                CPU limit, check whether a drop-in CPU exists for your socket before budgeting for a
+                                new motherboard and RAM. For a GPU limit, a card one or two tiers up usually
+                                restores balance.</p>
+                        </div>
+                    </div>
+
+                    <h3>CPU bottleneck vs GPU bottleneck: why the direction matters</h3>
+                    <p>A <strong>GPU-bound</strong> system is the healthy default for gaming: the graphics card runs
+                        near full load and frame delivery stays consistent. A <strong>CPU-bound</strong> system
+                        hurts more than the percentage suggests, because CPU work varies sharply between scenes.
+                        Crowded cities, large battles and simulation-heavy games cause spikes in frame time, which
+                        show up as poor <strong>frame time pacing</strong> and low <strong>1% low FPS</strong>
+                        (the average of your slowest 1% of frames), the numbers that you actually feel as stutter.</p>
+
+                    <h3>Reading the load bars</h3>
+                    <p>The limiting part is shown at 100% load; the other bar estimates how much of its capacity is
+                        used. In Windows Task Manager, a CPU bottleneck rarely shows as 100% total CPU usage. Games
+                        load a few threads heavily, so the overall figure can sit at 40–60% while one core is
+                        saturated. Low GPU usage (well below 95%) in a game without a frame cap is the more
+                        reliable sign.</p>
+                </div>
+            </section>
+
+            <div class="ad-slot ad-slot--in-content" aria-label="Advertisement">
+                <!-- AdSense in-article unit. Replace data-ad-client / data-ad-slot with your own values.
+                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_PUBLISHER_ID"
+                     data-ad-slot="YOUR_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                -->
+            </div>
+
+            <section id="methodology" class="article-section glass-panel reveal" aria-labelledby="h-method">
+                <h2 id="h-method">How Our Bottleneck Formula Works</h2>
+                <div class="article-content">
+                    <p>Each frame passes through two stages. The CPU runs game logic, physics, AI and builds draw
+                        calls; then the GPU shades the pixels. Whichever stage takes longer sets the frame rate. Our
+                        calculator estimates the throughput of each stage on a shared scale and compares them.</p>
+
+                    <h3>Step 1: Component indices</h3>
+                    <p>Every CPU has a <strong>gaming index</strong> built from CPU-limited (low-resolution)
+                        benchmark averages and a <strong>multi-threaded index</strong> from all-core rendering and
+                        encoding tests. Every GPU has a <strong>rasterisation index</strong> from 4K benchmark
+                        averages. The fastest part in each list scores 100. You can browse every score on the
+                        <a href="/methodology.html">full methodology page</a>.</p>
+
+                    <h3>Step 2: Resolution scaling</h3>
+                    <p>CPU work per frame barely changes with resolution, so the CPU side stays fixed. GPU
+                        throughput is multiplied by a resolution factor. Because geometry, shadows and
+                        post-processing have costs that do not scale with pixel count, the factors are smaller
+                        than the raw pixel ratios:</p>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption>GPU throughput factor by resolution</caption>
+                            <thead>
+                                <tr><th scope="col">Resolution</th><th scope="col" class="num">Pixels vs 4K</th><th scope="col" class="num">GPU factor</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1080p (1920 × 1080)</td><td class="num">25%</td><td class="num">2.20×</td></tr>
+                                <tr><td>1440p (2560 × 1440)</td><td class="num">44%</td><td class="num">1.55×</td></tr>
+                                <tr><td>Ultrawide (3440 × 1440)</td><td class="num">60%</td><td class="num">1.25×</td></tr>
+                                <tr><td>4K (3840 × 2160)</td><td class="num">100%</td><td class="num">1.00×</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Step 3: The comparison</h3>
+                    <p class="formula"><code>bottleneck % = (1 − slower ÷ faster) × 100</code></p>
+                    <p>where <em>CPU throughput = CPU index × 2.0</em> and <em>GPU throughput = GPU index × 2.2 ×
+                        resolution factor</em>. The two constants calibrate both indices to one scale, so that
+                        mainstream pairings widely regarded as balanced (for example a Ryzen 5 7600X with an RTX
+                        4070 SUPER at 1440p) land under 10%. The formula is continuous, so a tiny
+                        change in hardware never causes a jump in the result, and it can never divide by zero.</p>
+
+                    <h3>Productivity mode</h3>
+                    <p>Rendering, encoding and compiling scale across cores, so in Productivity mode the CPU side
+                        uses 35% gaming index and 65% multi-threaded index. That is why a 16-core Ryzen 9 9950X
+                        scores far better here than in gaming mode, while an 8-core X3D chip scores lower.</p>
+
+                    <h3>Why a 0% bottleneck is a myth</h3>
+                    <p>Something always limits the frame rate. Even a perfectly matched pair alternates between CPU-
+                        and GPU-bound from one scene to the next, and an engine cap, V-Sync or a frame limiter can
+                        cap both. Treat anything under 10% as balanced and stop optimising there.</p>
+
+                    <h3>What the calculator cannot see</h3>
                     <ul class="styled-list">
-                        <li><strong>0-5% (Negligible):</strong> The Holy Grail of PC building. Your CPU and GPU are
-                            perfectly matched for your chosen resolution. No major performance is lost.</li>
-                        <li><strong>5-10% (Minor):</strong> A very normal variance. One component might wait a fraction
-                            of a millisecond for the other, but your experience in games or applications will remain
-                            remarkably smooth.</li>
-                        <li><strong>10-20% (Moderate):</strong> Noticeable scaling issues. Either your graphics card
-                            isn't being pushed to its limits, or your processor is strugling to keep up with the frame
-                            generation.</li>
-                        <li><strong>20%+ (Severe):</strong> A critical mismatch. You are actively leaving performance on
-                            the table. A severe CPU bottleneck can lead to heavy stuttering, while a severe GPU
-                            bottleneck means your expensive processor is largely asleep while gaming.</li>
+                        <li>The specific game: esports titles and simulators are far more CPU-heavy than the
+                            average, and heavily ray-traced games are far more GPU-heavy.</li>
+                        <li>Your settings, including <strong>ray tracing overhead</strong>, upscaling and frame
+                            caps.</li>
+                        <li>Cooling, power limits and <strong>thermal throttling</strong>, which lower real clocks.</li>
+                        <li>Memory configuration and background software.</li>
                     </ul>
-
-                    <h3>Performance & Utilization Insights</h3>
-                    <p>When analyzing system utilization via our tool or Task Manager, ideal gaming performance requires
-                        your GPU to be at 95-100% utilization. If it drops below that, your CPU, RAM, or game engine is
-                        limiting the ceiling.</p>
-
-                    <h3>Optimization & Upgrade Recommendations</h3>
-                    <p>A severe bottleneck indicates it's time to upgrade the limiting component. If you encounter a CPU
-                        bottleneck, consider bumping up your resolution to shift the load back to the graphics card, or
-                        check out our software fixes further down this page.</p>
                 </div>
             </section>
 
-            <section class="article-section glass-panel reveal">
-                <h2>What is a PC Bottleneck?</h2>
-                <div class="article-content">
-                    <p>A PC bottleneck occurs when one component severely trails behind the others in processing power,
-                        artificially capping the maximum performance of your entire system.</p>
-
-                    <!-- SEO Optimized Graphic -->
-                    <figure class="seo-graphic"
-                        aria-label="An animated diagram showing a large CPU data stream being bottlenecked into a smaller GPU, illustrating a PC bottleneck.">
-                        <svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" class="bottleneck-svg" role="img">
-                            <title>Visual Representation of a PC Bottleneck</title>
-                            <!-- CPU Box -->
-                            <rect x="20" y="50" width="120" height="100" rx="8" class="hw-box cpu-box" />
-                            <text x="80" y="105" text-anchor="middle" class="hw-text">CPU</text>
-
-                            <!-- Wide Data Stream -->
-                            <path d="M 140 100 L 300 100" class="data-stream fast-stream" />
-                            <path d="M 140 80 L 300 80" class="data-stream fast-stream" />
-                            <path d="M 140 120 L 300 120" class="data-stream fast-stream" />
-
-                            <!-- The Bottleneck Funnel -->
-                            <polygon points="300,60 300,140 400,110 400,90" fill="rgba(255,51,102,0.3)"
-                                stroke="var(--danger)" stroke-width="2" />
-
-                            <!-- Slow Data Stream -->
-                            <path d="M 400 100 L 460 100" class="data-stream slow-stream" />
-
-                            <!-- GPU Box -->
-                            <rect x="460" y="70" width="120" height="60" rx="8" class="hw-box gpu-box" />
-                            <text x="520" y="105" text-anchor="middle" class="hw-text">GPU</text>
-                        </svg>
-                        <figcaption>Fig 1. Flow chart illustrating a severe CPU-to-GPU bandwidth restriction.
-                        </figcaption>
-                    </figure>
-
-                    <h3>The "Water Bottle" Analogy</h3>
-                    <p>Imagine pouring water out of a bottle. The water inside represents the monumental processing
-                        power of your components, but the neck of the bottle dictates how fast the water can actually
-                        exit. If the neck (the slower component) is too narrow, it doesn't matter how large the base
-                        (the faster component) is—the flow rate remains restricted.</p>
-
-                    <h3>Why Detecting Bottlenecks Matters for FPS & PC Longevity</h3>
-                    <p>Identifying bottlenecks ensures you aren't wasting money. Spending $1,000 on a top-tier GPU while
-                        pairing it with a 5-year-old CPU means you will only get the performance of a fraction of that
-                        GPU's cost. Solving bottlenecks guarantees smoother 1% low framerates, reduced stuttering, and
-                        maximizes the lifespan of your hardware.</p>
-                </div>
-            </section>
-
-            <section id="bottlenecks" class="article-section glass-panel reveal">
-                <h2>Types of Hardware Bottlenecks (Signs, Causes, & Fixes)</h2>
+            <section id="bottlenecks" class="article-section glass-panel reveal" aria-labelledby="h-types">
+                <h2 id="h-types">Types of PC Bottlenecks: Signs, Causes and Fixes</h2>
                 <div class="article-content">
 
-                    <h3>1. CPU Bottleneck</h3>
-                    <p><strong>Signs:</strong> High CPU usage (80-100%) combined with unusually low GPU usage (under
-                        80%). Severe stuttering in dense areas of games.</p>
-                    <p><strong>Causes:</strong> Pairing a budget or old processor with a modern high-end graphics card
-                        at 1080p resolution.</p>
+                    <h3>1. CPU bottleneck</h3>
+                    <p><strong>Signs:</strong> GPU load well below 95% with no frame cap, one or two CPU threads near
+                        100%, FPS that barely changes when you lower graphics settings, and stutter in crowded
+                        scenes.</p>
+                    <p><strong>Causes:</strong> an older or low-core-count processor paired with a fast graphics card,
+                        especially at 1080p or with a high refresh-rate monitor.</p>
+                    <p><strong>Fixes:</strong> enable XMP/EXPO, raise resolution or graphical load, cap the frame rate
+                        slightly below your typical FPS for smoother pacing, or upgrade the CPU.</p>
 
-                    <h3>2. GPU Bottleneck</h3>
-                    <p><strong>Signs:</strong> CPU usage is very low while the GPU is pegged at 100%, but framerates are
-                        still unplayably low.</p>
-                    <p><strong>Causes:</strong> Playing demanding modern titles at 4K resolution on an older graphics
-                        card, or pairing a flagship CPU with entry-level graphics.</p>
-
-                    <h3>3. RAM Bottleneck (Capacity vs. Speed / XMP & EXPO)</h3>
-                    <p>Running out of RAM capacity forces your PC to use a "pagefile" on your storage drive, causing
-                        catastrophic stuttering. Furthermore, forgetting to enable XMP/EXPO in your BIOS leaves your RAM
-                        running at base speeds, artificially causing a CPU bottleneck.</p>
-
-                    <h3>4. Storage Bottleneck (HDD vs. SSD vs. NVMe)</h3>
-                    <p>Running a modern OS or AAA games off a mechanical hard drive (HDD) results in texture pop-ins and
-                        painfully long load times. NVMe SSDs use the PCIe lanes to bypass traditional SATA limits.</p>
-
-                    <h3>5. Motherboard & PCIe Bottlenecks</h3>
-                    <p>Motherboards dictate data flow. Running a PCIe Gen 4.0 x8 graphics card (like the RTX 4060) in an
-                        older PCIe Gen 3.0 motherboard slot actively halves the bandwidth available to the card, losing
-                        a small but noticeable percentage of frames.</p>
-
-                    <h3>6. Thermal Throttling (The "Hidden" Bottleneck)</h3>
-                    <p>Heat severely limits performance. If your CPU or GPU hits its thermal junction limit (usually
-                        around 95°C-100°C), it actively underclocks itself to prevent melting. You might have the best
-                        hardware, but poor airflow will bottleneck it instantly.</p>
-                </div>
-            </section>
-
-            <section class="article-section glass-panel reveal">
-                <h2>The Diagnostic Matrix: CPU and GPU Usage Scenarios</h2>
-                <div class="article-content">
-                    <p>Open Windows Task Manager (Ctrl+Shift+Esc), go to the Performance tab, and diagnose your system
-                        live:</p>
-
-                    <h3>Low CPU Usage & Low GPU Usage</h3>
-                    <p>If neither component is working hard but your frames are low, you are likely hitting a game
-                        engine cap, experiencing thermal throttling, or have a severe RAM limit.</p>
-
-                    <h3>Low CPU Usage & Maximum GPU Usage</h3>
-                    <p>This is the <strong>ideal scenario</strong> for modern high-resolution gaming (1440p/4K). It
-                        means your GPU is rendering as fast as it physically can.</p>
-
-                    <h3>Maximum CPU Usage & Low GPU Usage</h3>
-                    <p>A severe CPU bottleneck. Your processor is frantically struggling to feed instructions to an idle
+                    <h3>2. GPU bottleneck</h3>
+                    <p><strong>Signs:</strong> GPU load at 97–100%, CPU threads with clear headroom, and FPS that
+                        rises noticeably when you lower resolution or settings.</p>
+                    <p><strong>Causes:</strong> a high resolution, ray tracing or ultra presets on a mid-range or older
                         graphics card.</p>
+                    <p><strong>Fixes:</strong> DLSS, FSR or XeSS upscaling, lower shadow and volumetric settings,
+                        or a faster GPU. This is the bottleneck you want to have.</p>
 
-                    <h3>Maximum CPU Usage & Maximum GPU Usage</h3>
-                    <p>Perfectly balanced. Your system is hitting its absolute computational wall and can provide no
-                        further performance without a total system replacement.</p>
+                    <h3>3. RAM bottleneck: capacity, dual-channel and latency</h3>
+                    <p>Running out of capacity forces Windows to page to storage, which causes severe hitching.
+                        Less obvious is memory configuration: a single stick runs in single-channel mode and halves
+                        bandwidth, and <strong>RAM dual-channel latency</strong> settings matter because the CPU waits
+                        on memory every frame. Leaving XMP (Intel) or EXPO (AMD) disabled can cost a noticeable
+                        share of CPU-bound performance and especially 1% lows. Use two matched sticks and enable the
+                        profile in the BIOS.</p>
+
+                    <h3>4. VRAM limits</h3>
+                    <p>When a game needs more video memory than the card has, textures stream over the PCIe bus
+                        instead, causing stutter that looks like a CPU problem. 8GB cards can hit this at 1440p and
+                        4K in recent games; the calculator flags it when it applies.</p>
+
+                    <h3>5. PCIe lane bandwidth</h3>
+                    <p>Some cards, such as the RTX 4060 and RX 7600, use only eight PCIe lanes. In an older PCIe 3.0
+                        board, their available bandwidth halves. The average FPS loss is usually small, but it grows
+                        sharply when VRAM overflows and data has to cross the bus. A full x16 card in a PCIe 3.0
+                        slot is rarely limited.</p>
+
+                    <h3>6. Thermal throttling</h3>
+                    <p>CPUs and GPUs lower their clocks when they reach their temperature limits (often 95–100 °C for
+                        modern desktop CPUs). A throttling chip performs like a slower model, so the calculator's
+                        estimate will be too optimistic. Check temperatures under load and improve airflow or
+                        replace dried thermal paste before buying new parts.</p>
+
+                    <h3>7. Storage</h3>
+                    <p>A hard drive does not lower average FPS much, but in modern open-world games it causes
+                        texture pop-in, long loads and traversal stutter. Install games on an SSD; an NVMe drive is
+                        the standard choice today.</p>
                 </div>
             </section>
 
-            <section class="article-section glass-panel reveal">
-                <h2>How Screen Resolution Changes Your Bottleneck</h2>
+            <section class="article-section glass-panel reveal" aria-labelledby="h-diagnose">
+                <h2 id="h-diagnose">Confirm It Yourself: The CPU and GPU Usage Matrix</h2>
                 <div class="article-content">
-                    <h3>1080p Gaming (CPU Reliant)</h3>
-                    <p>At 1080p, the graphics card renders frames so incredibly fast that the burden falls squarely on
-                        the CPU to calculate game logic, physics, and draw calls fast enough to keep up. 1080p is
-                        heavily CPU-bound.</p>
-
-                    <h3>1440p & 4K Gaming (GPU Reliant)</h3>
-                    <p>As you increase pixel count, the time it takes the GPU to render a single frame increases
-                        drastically. This gives the CPU plenty of "breathing room" to prepare the next instruction.
-                        Upgrading to a 4K monitor is a great way to eliminate a CPU bottleneck without buying a new
-                        processor.</p>
+                    <p>Run your game with an on-screen overlay (MSI Afterburner with RivaTuner, the NVIDIA app or AMD
+                        Software overlay) and disable any frame cap or V-Sync while you test. Then compare GPU load
+                        with the busiest CPU thread, not the total CPU percentage.</p>
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <caption>Diagnosing a bottleneck from in-game monitoring</caption>
+                            <thead>
+                                <tr><th scope="col">GPU load</th><th scope="col">Busiest CPU thread</th><th scope="col">What it means</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>97–100%</td><td>Has headroom</td><td>GPU-bound. Normal and desirable for gaming.</td></tr>
+                                <tr><td>Below 90%</td><td>Near 100%</td><td>CPU-bound. Expect weaker 1% lows.</td></tr>
+                                <tr><td>Below 90%</td><td>Has headroom</td><td>An external limit: frame cap, V-Sync, engine limit, thermal throttling, or VRAM/storage streaming.</td></tr>
+                                <tr><td>97–100%</td><td>Near 100%</td><td>Balanced at this scene. Both parts are fully used.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>For frame time pacing, look at the frame time graph rather than the FPS counter. A flat line
+                        is smooth; regular spikes above roughly twice the average indicate stutter, typically caused
+                        by the CPU, shader compilation or asset streaming.</p>
                 </div>
             </section>
 
-            <section class="article-section glass-panel reveal">
-                <h2>How to Reduce PC Bottlenecks Without Upgrading</h2>
+            <section class="article-section glass-panel reveal" aria-labelledby="h-res">
+                <h2 id="h-res">How Resolution Scaling Shifts the Bottleneck</h2>
                 <div class="article-content">
-                    <p>Avoid buying new hardware immediately. Try these modern software fixes:</p>
+                    <h3>1080p: where CPU limits show up</h3>
+                    <p>At 1080p, a modern GPU finishes each frame quickly, so the CPU's per-frame work becomes the
+                        ceiling. This is why high-refresh 1080p esports gaming rewards fast CPUs with large caches
+                        and why reviewers test CPUs at low resolutions.</p>
 
-                    <h3>AI Upscaling (NVIDIA DLSS, AMD FSR, Intel XeSS)</h3>
-                    <p>These technologies render the game at a lower resolution (easing the GPU burden) and use AI to
-                        upscale the image back to your native monitor resolution, recovering massive amounts of lost
-                        performance.</p>
+                    <h3>1440p and ultrawide: the balanced middle</h3>
+                    <p>1440p has 78% more pixels than 1080p. Most mid-range and upper-mid-range pairings are close
+                        to balanced here, which makes it the most forgiving resolution for building a system.</p>
 
-                    <h3>Frame Generation</h3>
-                    <p>Available on newer hardware, frame generation uses AI to interpolate entirely new frames between
-                        existing ones. Because these frames are generated by the GPU directly, it entirely bypasses CPU
-                        bottlenecks.</p>
+                    <h3>4K: GPU-reliant gaming</h3>
+                    <p>4K has four times the pixels of 1080p. Nearly every card is GPU-bound, so a mid-range CPU
+                        loses little. Moving to a higher resolution removes a CPU bottleneck by lowering the frame
+                        rate the GPU can achieve; it never raises your FPS.</p>
 
-                    <h3>Resizable BAR / Smart Access Memory</h3>
-                    <p>Normally, the CPU can only access vRAM in tiny 256MB chunks. Enabling Resizable BAR in your
-                        motherboard BIOS allows the CPU to access the entire graphics memory buffer at once, improving
-                        communication and performance.</p>
+                    <h3>Ray tracing overhead and upscaling</h3>
+                    <p>Ray tracing adds heavy GPU work and some CPU work for building acceleration structures, so it
+                        usually pushes a system further toward GPU-bound. <strong>DLSS/FSR upscaling</strong> does
+                        the opposite: rendering at a lower internal resolution lightens the GPU and can expose a CPU
+                        limit. If enabling upscaling barely raises your FPS, you are CPU-bound.</p>
                 </div>
             </section>
 
-            <section class="article-section glass-panel reveal">
-                <h2>Gaming vs. Workstation Bottlenecks</h2>
+            <div class="ad-slot ad-slot--in-content" aria-label="Advertisement">
+                <!-- AdSense in-article unit #2 (see first slot for markup). -->
+            </div>
+
+            <section class="article-section glass-panel reveal" aria-labelledby="h-free">
+                <h2 id="h-free">How to Reduce a Bottleneck Without Buying Hardware</h2>
                 <div class="article-content">
-                    <h3>Bottlenecks in Gaming</h3>
-                    <p>In gaming, the focus is on peak single-core CPU speeds to maintain high frames per second (FPS),
-                        steady 1% lows, and prevent micro-stuttering.</p>
-
-                    <h3>Bottlenecks in Productivity</h3>
-                    <p>Workloads like 3D rendering (Blender), video editing (Premiere Pro), and compiling code scale
-                        perfectly across multiple cores. A 16-core CPU will be universally better for workstations,
-                        whereas a fast 8-core might beat it in gaming.</p>
-
-                    <h3>Do Consoles (PS5 / Xbox Series X) Have Bottlenecks?</h3>
-                    <p>Yes. By design, modern consoles are closed systems. Towards the end of a console generation
-                        cycle, their aging CPUs become bottlenecks, forcing developers to lock games to 30 FPS to
-                        maintain stability.</p>
+                    <ol class="steps-list">
+                        <li><strong>Enable XMP or EXPO.</strong> Many systems ship with memory at base JEDEC speed.
+                            One BIOS setting restores the rated speed and improves CPU-bound performance.</li>
+                        <li><strong>Check dual-channel memory.</strong> Two sticks in the slots your motherboard
+                            manual recommends (usually A2 and B2).</li>
+                        <li><strong>Turn on Resizable BAR / Smart Access Memory.</strong> It lets the CPU address
+                            all of the GPU's memory instead of a 256MB window. Gains depend on the game.</li>
+                        <li><strong>Match the load to the limit.</strong> CPU-bound? Raise resolution, render scale
+                            or ray tracing. GPU-bound? Use DLSS, FSR or XeSS and reduce shadows and volumetrics.</li>
+                        <li><strong>Cap the frame rate.</strong> A cap a few FPS below what your system sustains
+                            trades peak FPS for even frame times, often the bigger improvement in perceived
+                            smoothness.</li>
+                        <li><strong>Use frame generation carefully.</strong> DLSS Frame Generation and AMD Fluid
+                            Motion Frames insert generated frames, raising displayed FPS even when CPU-bound. They
+                            do not improve input latency and work best from a base frame rate around 60 FPS.</li>
+                        <li><strong>Fix thermals.</strong> Clean dust filters, check fan curves and repaste older
+                            systems before deciding a part is too slow.</li>
+                    </ol>
                 </div>
             </section>
 
-            <section id="builds" class="article-section glass-panel reveal">
-                <h2>Ready-Made Bottleneck-Free PC Builds (2026 Edition)</h2>
-                <div class="article-content builds-grid">
-
-                    <div class="build-card highlight-border reveal">
-                        <h3>The 1080p Budget Build <span class="badge">Best Value</span></h3>
-                        <p>Perfectly balanced for high-refresh esports without breaking the bank.</p>
-                        <ul>
-                            <li><strong>CPU:</strong> AMD Ryzen 5 7600</li>
-                            <li><strong>GPU:</strong> NVIDIA RTX 4060</li>
-                            <li><strong>RAM:</strong> 16GB DDR5-6000</li>
-                        </ul>
-                    </div>
-
-                    <div class="build-card highlight-border mid-tier reveal">
-                        <h3>The 1440p Sweet Spot <span class="badge">Gamer's Choice</span></h3>
-                        <p>The golden standard for modern AAA gaming at high settings.</p>
-                        <ul>
-                            <li><strong>CPU:</strong> AMD Ryzen 5 9600X</li>
-                            <li><strong>GPU:</strong> NVIDIA RTX 5070</li>
-                            <li><strong>RAM:</strong> 32GB DDR5-6000</li>
-                        </ul>
-                    </div>
-
-                    <div class="build-card highlight-border top-tier reveal">
-                        <h3>The 4K Ultimate Enthusiast Rig</h3>
-                        <p>No compromises. The pinnacle of consumer hardware.</p>
-                        <ul>
-                            <li><strong>CPU:</strong> AMD Ryzen 7 9850X3D</li>
-                            <li><strong>GPU:</strong> NVIDIA RTX 5090</li>
-                            <li><strong>RAM:</strong> 64GB DDR5-6400</li>
-                        </ul>
-                    </div>
-
+            <section class="article-section glass-panel reveal" aria-labelledby="h-work">
+                <h2 id="h-work">Gaming vs Workstation Bottlenecks</h2>
+                <div class="article-content">
+                    <h3>Gaming</h3>
+                    <p>Games depend on fast single-thread performance, cache and memory latency more than core count.
+                        That is why 8-core X3D chips with large L3 caches lead most gaming charts while having fewer
+                        cores than workstation CPUs.</p>
+                    <h3>Productivity</h3>
+                    <p>CPU rendering (Blender Cycles on CPU), video encoding and code compilation scale well across
+                        many cores, so 12- to 24-core processors pull ahead. GPU render engines, video effects and
+                        local AI tools rely on GPU compute and VRAM instead. Pick Productivity mode in the calculator
+                        to weight the CPU side toward multi-threaded performance, and plan on 32GB of RAM or more.</p>
                 </div>
             </section>
 
-            <section class="article-section glass-panel reveal">
-                <h2>Frequently Asked Questions (FAQs)</h2>
-                <div class="article-content faqs" itemscope itemtype="https://schema.org/FAQPage">
+            <section id="builds" class="article-section glass-panel reveal" aria-labelledby="h-builds">
+                <h2 id="h-builds">Balanced PC Builds for 2026</h2>
+                <div class="article-content">
+                    <p>Each build below scores under 10% at its target resolution in our calculator. Use the button
+                        to load it into the calculator and see the full breakdown.</p>
+                    <div class="builds-grid">
+                        <article class="build-card">
+                            <h3>1080p High-Refresh <span class="badge">Best Value</span></h3>
+                            <p>High settings at 1080p and strong esports frame rates.</p>
+                            <ul>
+                                <li><strong>CPU:</strong> AMD Ryzen 5 7600</li>
+                                <li><strong>GPU:</strong> AMD Radeon RX 9060 XT 16GB or RTX 5060 Ti 16GB</li>
+                                <li><strong>RAM:</strong> 32GB DDR5-6000 (2 × 16GB)</li>
+                            </ul>
+                            <button type="button" class="secondary-btn" data-pair-cpu="amd_7600"
+                                data-pair-gpu="rx_9060_xt_16" data-pair-res="1080" data-pair-ram="32">Test this pairing</button>
+                        </article>
 
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">What is a bottleneck in PC performance?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">A PC bottleneck occurs when the maximum performance of an entire system
-                                is severely restricted by a single, slower component. Just like the narrow neck of a
-                                bottle restricts water flow, a slow component prevents faster parts from operating at
-                                their full potential.</p>
-                        </div>
+                        <article class="build-card mid-tier">
+                            <h3>1440p Sweet Spot <span class="badge badge-mid">Gamer's Choice</span></h3>
+                            <p>High to ultra settings in modern AAA games at 1440p.</p>
+                            <ul>
+                                <li><strong>CPU:</strong> AMD Ryzen 5 9600X</li>
+                                <li><strong>GPU:</strong> NVIDIA GeForce RTX 5070 or Radeon RX 9070</li>
+                                <li><strong>RAM:</strong> 32GB DDR5-6000 (2 × 16GB)</li>
+                            </ul>
+                            <button type="button" class="secondary-btn" data-pair-cpu="amd_9600x"
+                                data-pair-gpu="rtx_5070" data-pair-res="1440" data-pair-ram="32">Test this pairing</button>
+                        </article>
+
+                        <article class="build-card top-tier">
+                            <h3>4K Enthusiast <span class="badge badge-top">No Compromise</span></h3>
+                            <p>4K with ray tracing, or very high refresh rates at 1440p.</p>
+                            <ul>
+                                <li><strong>CPU:</strong> AMD Ryzen 7 9800X3D</li>
+                                <li><strong>GPU:</strong> NVIDIA GeForce RTX 5090</li>
+                                <li><strong>RAM:</strong> 64GB DDR5-6000 (2 × 32GB)</li>
+                            </ul>
+                            <button type="button" class="secondary-btn" data-pair-cpu="amd_9800x3d"
+                                data-pair-gpu="rtx_5090" data-pair-res="2160" data-pair-ram="64">Test this pairing</button>
+                        </article>
                     </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">CPU vs GPU bottleneck: What's the difference?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">A <strong>CPU bottleneck</strong> happens when the processor is too slow
-                                to feed instructions to the graphics card (common at 1080p). A <strong>GPU
-                                    bottleneck</strong> occurs when the graphics card is working at 100% capacity but
-                                cannot process the frames fast enough for the CPU (common at 1440p and 4K).</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">Is FPS related to bottlenecks? How does it affect performance?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">Yes, heavily. A severe bottleneck will artificially cap your Frames Per
-                                Second (FPS). More importantly, bottlenecks cause massive drops in your "1% low"
-                                framerates, resulting in perceived stuttering and freezing even if your average FPS
-                                seems high.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">How much bottleneck is considered bad?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">Generally, a variance of 0-10% is negligible and completely normal. A
-                                bottleneck of 10-20% is moderate, and anything 20% or higher is considered severe,
-                                meaning you are actively wasting the hardware you purchased.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">What is a bottleneck calculator and how does it work?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">It is a theoretical simulation tool that assigns performance scores to
-                                thousands of components and compares their ratios relative to a screen resolution. It
-                                predicts whether your CPU and GPU will work efficiently together or limit each other.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">What information do I need to use this calculator?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">You only need to know your processor (CPU) model, graphics card (GPU)
-                                model, your total amount of system RAM, your monitor's resolution, and what you
-                                primarily intend to use the PC for.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">Which games or applications are most affected by bottlenecks?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">CPU-heavy games (like Counter-Strike 2, Valorant, or simulators like
-                                Microsoft Flight Simulator) are wildly affected by CPU limits. GPU-heavy games (like
-                                Cyberpunk 2077 or Alan Wake 2 with Ray Tracing) are primarily affected by GPU limits.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">How often should I check for bottlenecks in my system?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">You only need to check when you are planning an upgrade, building a new
-                                PC, or if you begin experiencing unexplained stuttering or low FPS in a newly released
-                                game.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-                        <h4 itemprop="name">Can I use this calculator for workstation builds?</h4>
-                        <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                            <p itemprop="text">Yes, by setting the primary purpose to "Productivity". Be aware that
-                                tasks like 3D rendering and video editing require vastly more CPU cores and RAM (minimum
-                                32GB) compared to gaming setups.</p>
-                        </div>
-                    </div>
-
                 </div>
             </section>
+
+            <section id="faq" class="article-section glass-panel reveal" aria-labelledby="h-faq">
+                <h2 id="h-faq">Bottleneck Calculator FAQ</h2>
+                <div class="article-content faqs">
+                    <div class="faq-item">
+                        <h3>What is a good bottleneck percentage?</h3>
+                        <p>Anything under 10% is a well-matched pairing, and the lean will change from game to game. Between 10% and 20%, one part leaves noticeable performance unused, but the PC remains perfectly usable. Above 20%, you are paying for capability you cannot use, and the limiting component is the right place to spend your next upgrade budget.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Is a 0% bottleneck possible?</h3>
+                        <p>No. Every frame is limited by something: the CPU preparing game logic and draw calls, the GPU rendering pixels, memory, or a frame-rate cap. The limiter also changes from scene to scene. A result near zero means the two parts are closely matched on average, not that neither will ever hold the other back.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Is it better to be CPU-bound or GPU-bound?</h3>
+                        <p>For gaming, GPU-bound is better. When the graphics card is the limit, frame times stay even and you can trade visual settings or DLSS/FSR upscaling for FPS. A CPU limit tends to cause uneven frame time pacing, lower 1% lows and stutter in busy scenes, and lowering graphics settings barely helps.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Does a higher resolution reduce a CPU bottleneck?</h3>
+                        <p>Yes. Moving from 1080p to 1440p or 4K multiplies the pixels the GPU must render each frame, while the CPU's work per frame stays roughly the same. The GPU therefore becomes the limiter at a lower frame rate. Your FPS does not rise; the CPU simply stops being the part holding it back.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can RAM cause a bottleneck?</h3>
+                        <p>Yes. Too little capacity forces the system to page to storage, which causes severe stutter; 16GB is the gaming baseline and 32GB suits newer games and creative work. Running a single stick, or leaving XMP or EXPO disabled, also slows the CPU by cutting bandwidth and raising latency, which lowers 1% lows.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How accurate is a bottleneck calculator?</h3>
+                        <p>It is an estimate. Our tool compares averaged performance indices for each CPU and GPU, scaled by resolution and workload, so it reliably flags large mismatches. It cannot know your specific game, settings, cooling or background apps. For an exact answer, monitor GPU load and frame times in the games you actually play.</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="ad-slot ad-slot--in-content" aria-label="Advertisement">
+                <!-- AdSense in-article unit #3 (see first slot for markup). -->
+            </div>
 
         </div>
-    </div> <!-- End Page Container -->
+    </main>
 
     <footer class="site-footer">
         <div class="footer-container">
             <div class="footer-col brand-col">
-                <a href="#top" class="logo">PC<span class="highlight">Bottleneck</span>Guide</a>
-                <p>Empowering gamers and professionals to optimize their hardware for absolute maximum performance.
-                    Check your PC logic today.</p>
+                <a href="/" class="logo">PC<span class="highlight">Bottleneck</span>Guide</a>
+                <p>Independent, free tools and guides for balancing PC hardware for gaming and creative work.</p>
             </div>
 
-            <div class="footer-col link-col">
-                <h4>Quick Links</h4>
-                <a href="#calculator">The Calculator</a>
-                <a href="#bottlenecks">Understanding Bottlenecks</a>
-                <a href="#builds">Best PC Builds</a>
-            </div>
+            <nav class="footer-col link-col" aria-label="Guide">
+                <h2 class="footer-heading">Guide</h2>
+                <a href="/#calculator">Bottleneck Calculator</a>
+                <a href="/methodology.html">Methodology &amp; Scores</a>
+                <a href="/#bottlenecks">Types of Bottlenecks</a>
+                <a href="/#builds">Balanced PC Builds</a>
+            </nav>
 
-            <div class="footer-col link-col">
-                <h4>Legal</h4>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Disclaimer</a>
-            </div>
+            <nav class="footer-col link-col" aria-label="Site information">
+                <h2 class="footer-heading">Company</h2>
+                <a href="/about.html">About Us</a>
+                <a href="/contact.html">Contact</a>
+                <a href="/privacy.html">Privacy Policy</a>
+                <a href="/terms.html">Terms &amp; Disclaimer</a>
+            </nav>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 PC Bottleneck Guide. All rights reserved.</p>
-            <p class="disclaimer">Note: We may earn a commission from affiliate links included on this page.</p>
+            <p>&copy; <span data-year>2026</span> PC Bottleneck Guide. All rights reserved.</p>
+            <p class="disclaimer">Results are estimates for planning purposes. Product names are trademarks of their
+                respective owners. This site may display advertising.</p>
         </div>
     </footer>
 
-    <script src="app.js"></script>
+    <script src="/bottleneck-engine.js" defer></script>
+    <script src="/app.js" defer></script>
 </body>
 
 </html>

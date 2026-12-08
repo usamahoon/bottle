@@ -1,265 +1,393 @@
-// Database of Components with relative performance tiers
-const cpuDB = [
-    { id: "intel_14900k", name: "Intel Core i9-14900K", score: 100 },
-    { id: "amd_7950x3d", name: "AMD Ryzen 9 7950X3D", score: 98 },
-    { id: "intel_13900k", name: "Intel Core i9-13900K", score: 95 },
-    { id: "amd_7800x3d", name: "AMD Ryzen 7 7800X3D", score: 96 },
-    { id: "intel_14700k", name: "Intel Core i7-14700K", score: 92 },
-    { id: "amd_7900x", name: "AMD Ryzen 9 7900X", score: 90 },
-    { id: "intel_13700k", name: "Intel Core i7-13700K", score: 88 },
-    { id: "amd_7700x", name: "AMD Ryzen 7 7700X", score: 85 },
-    { id: "intel_14600k", name: "Intel Core i5-14600K", score: 83 },
-    { id: "intel_13600k", name: "Intel Core i5-13600K", score: 80 },
-    { id: "amd_7600x", name: "AMD Ryzen 5 7600X", score: 78 },
-    { id: "intel_12900k", name: "Intel Core i9-12900K", score: 82 },
-    { id: "intel_12700k", name: "Intel Core i7-12700K", score: 75 },
-    { id: "amd_5950x", name: "AMD Ryzen 9 5950X", score: 74 },
-    { id: "amd_5800x3d", name: "AMD Ryzen 7 5800X3D", score: 77 },
-    { id: "intel_12400f", name: "Intel Core i5-12400F", score: 60 },
-    { id: "amd_5600x", name: "AMD Ryzen 5 5600X", score: 58 },
-    { id: "intel_11400f", name: "Intel Core i5-11400F", score: 50 },
-    { id: "amd_3600", name: "AMD Ryzen 5 3600", score: 42 },
-    { id: "intel_10100f", name: "Intel Core i3-10100F", score: 35 },
-    { id: "amd_1600", name: "AMD Ryzen 5 1600", score: 25 },
-    { id: "intel_4790k", name: "Intel Core i7-4790K", score: 20 }
-];
+/*!
+ * PC Bottleneck Guide: page UI.
+ * Depends on bottleneck-engine.js (window.BN). All output is written with
+ * textContent / DOM nodes, never innerHTML, so component names cannot inject markup.
+ */
+(function () {
+    "use strict";
 
-const gpuDB = [
-    { id: "rtx_4090", name: "NVIDIA RTX 4090", score: 100 },
-    { id: "rcp_7900_xtx", name: "AMD RX 7900 XTX", score: 85 },
-    { id: "rtx_4080_super", name: "NVIDIA RTX 4080 SUPER", score: 82 },
-    { id: "rtx_4080", name: "NVIDIA RTX 4080", score: 80 },
-    { id: "rx_7900_xt", name: "AMD RX 7900 XT", score: 76 },
-    { id: "rtx_4070_ti_super", name: "NVIDIA RTX 4070 Ti SUPER", score: 70 },
-    { id: "rtx_4070_ti", name: "NVIDIA RTX 4070 Ti", score: 66 },
-    { id: "rx_7800_xt", name: "AMD RX 7800 XT", score: 62 },
-    { id: "rtx_4070_super", name: "NVIDIA RTX 4070 SUPER", score: 62 },
-    { id: "rtx_3090_ti", name: "NVIDIA RTX 3090 Ti", score: 65 },
-    { id: "rtx_3090", name: "NVIDIA RTX 3090", score: 60 },
-    { id: "rtx_4070", name: "NVIDIA RTX 4070", score: 56 },
-    { id: "rx_6800_xt", name: "AMD RX 6800 XT", score: 54 },
-    { id: "rtx_3080", name: "NVIDIA RTX 3080", score: 52 },
-    { id: "rtx_4060_ti", name: "NVIDIA RTX 4060 Ti", score: 45 },
-    { id: "rx_7700_xt", name: "AMD RX 7700 XT", score: 44 },
-    { id: "rtx_3070", name: "NVIDIA RTX 3070", score: 42 },
-    { id: "rtx_4060", name: "NVIDIA RTX 4060", score: 36 },
-    { id: "rx_7600", name: "AMD RX 7600", score: 34 },
-    { id: "rtx_3060_ti", name: "NVIDIA RTX 3060 Ti", score: 34 },
-    { id: "rtx_3060", name: "NVIDIA RTX 3060", score: 28 },
-    { id: "rx_6600", name: "AMD RX 6600", score: 26 },
-    { id: "gtx_1660_ti", name: "NVIDIA GTX 1660 Ti", score: 18 },
-    { id: "gtx_1060", name: "NVIDIA GTX 1060", score: 12 },
-    { id: "gtx_1050_ti", name: "NVIDIA GTX 1050 Ti", score: 8 }
-];
+    var BN = window.BN;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const resMultipliers = {
-    "1080": { cpuReq: 1.2, gpuReq: 0.8 },
-    "1440": { cpuReq: 1.0, gpuReq: 1.0 },
-    "2160": { cpuReq: 0.7, gpuReq: 1.4 }
-};
+    document.documentElement.classList.add("js");
 
-document.addEventListener("DOMContentLoaded", () => {
-    const cpuSelect = document.getElementById("cpu-select");
-    const gpuSelect = document.getElementById("gpu-select");
-    const ramSelect = document.getElementById("ram-select");
-    const purposeSelect = document.getElementById("purpose-select");
-    const resSelect = document.getElementById("resolution-select");
-    const calcBtn = document.getElementById("calculate-btn");
+    function $(id) { return document.getElementById(id); }
 
-    cpuDB.sort((a, b) => b.score - a.score).forEach(cpu => {
-        const opt = document.createElement("option");
-        opt.value = cpu.id;
-        opt.textContent = cpu.name;
-        cpuSelect.appendChild(opt);
-    });
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
 
-    gpuDB.sort((a, b) => b.score - a.score).forEach(gpu => {
-        const opt = document.createElement("option");
-        opt.value = gpu.id;
-        opt.textContent = gpu.name;
-        gpuSelect.appendChild(opt);
-    });
+    /* ---------- Shared UI: mobile menu, scroll reveal ---------- */
 
-    calcBtn.addEventListener("click", () => {
-        const cpuId = cpuSelect.value;
-        const gpuId = gpuSelect.value;
-        const ramVal = ramSelect.value;
-        const purposeVal = purposeSelect.value;
-        const res = resSelect.value;
+    function initNav() {
+        var btn = document.querySelector(".mobile-menu-btn");
+        var nav = $("main-nav");
+        if (!btn || !nav) return;
 
-        if (!cpuId || !gpuId) {
-            alert("Please select both a CPU and a GPU.");
+        function setOpen(open) {
+            nav.classList.toggle("active", open);
+            btn.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+
+        btn.addEventListener("click", function () {
+            setOpen(!nav.classList.contains("active"));
+        });
+        nav.addEventListener("click", function (e) {
+            if (e.target.tagName === "A") setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") setOpen(false);
+        });
+    }
+
+    function initReveal() {
+        var items = document.querySelectorAll(".reveal");
+        if (!items.length) return;
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+            items.forEach(function (n) { n.classList.add("visible"); });
             return;
         }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+        items.forEach(function (n) { observer.observe(n); });
+    }
 
-        const cpu = cpuDB.find(c => c.id === cpuId);
-        const gpu = gpuDB.find(g => g.id === gpuId);
-        const multis = resMultipliers[res];
+    /* ---------- Calculator ---------- */
 
-        calculateBottleneck(cpu, gpu, multis, ramVal, purposeVal);
-    });
+    var ui = {};
+    var animFrame = null;
 
-    // Mobile Menu Toggle
-    const mobileBtn = document.querySelector(".mobile-menu-btn");
-    const mainNav = document.getElementById("main-nav");
+    function fillSelect(select, parts, groups) {
+        groups.forEach(function (brand) {
+            var group = document.createElement("optgroup");
+            group.label = brand;
+            parts
+                .filter(function (p) { return p.brand === brand; })
+                .slice()
+                .sort(function (a, b) { return (b.game || b.score) - (a.game || a.score); })
+                .forEach(function (p) {
+                    var opt = document.createElement("option");
+                    opt.value = p.id;
+                    opt.textContent = p.name;
+                    group.appendChild(opt);
+                });
+            select.appendChild(group);
+        });
+    }
 
-    if (mobileBtn && mainNav) {
-        mobileBtn.addEventListener("click", () => {
-            mainNav.classList.toggle("active");
+    function readInputs() {
+        return {
+            cpu: ui.cpu.value,
+            gpu: ui.gpu.value,
+            ram: ui.ram.value,
+            res: ui.res.value,
+            purpose: ui.purpose.value
+        };
+    }
+
+    function showError(msg) {
+        ui.error.textContent = msg;
+        ui.error.hidden = !msg;
+    }
+
+    function animatePercent(target) {
+        if (animFrame) cancelAnimationFrame(animFrame);
+        ui.circle.setAttribute("stroke-dasharray", target + ", 100");
+        if (reduceMotion) {
+            ui.percent.textContent = target + "%";
+            return;
+        }
+        var start = null;
+        var duration = 700;
+        function step(ts) {
+            if (start === null) start = ts;
+            var p = Math.min((ts - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            ui.percent.textContent = (p < 1 ? Math.round(target * eased) : target) + "%";
+            if (p < 1) animFrame = requestAnimationFrame(step);
+        }
+        animFrame = requestAnimationFrame(step);
+    }
+
+    function resLabel(r) { return r.res.label + " (" + r.res.detail + ")"; }
+
+    function headline(r) {
+        if (r.severity === "balanced") return "Well-Matched Pairing";
+        var level = r.severity === "severe" ? "Significant" : "Moderate";
+        return level + " " + r.limiter + " Bottleneck";
+    }
+
+    function diagnosis(r) {
+        var cpu = r.cpu.name, gpu = r.gpu.name, res = r.res.label, pct = r.percent;
+
+        if (r.purpose === "productivity") {
+            if (r.severity === "balanced") {
+                return "For creative and workstation use at " + res + ", the " + cpu + " and " + gpu +
+                    " are within " + pct + "% of each other. CPU-heavy work (exports, compiling, CPU rendering) and GPU-accelerated work (viewport, GPU render engines, AI tools) should both run without one part waiting on the other.";
+            }
+            if (r.limiter === "CPU") {
+                return "For workstation tasks, the " + cpu + " is the limiting part: the " + gpu +
+                    " has roughly " + pct + "% more throughput than the processor can feed. CPU-based renders, encodes and compiles will set the pace. More cores (and 32GB+ RAM) are the upgrade path.";
+            }
+            return "For workstation tasks, the " + gpu + " is the limiting part. GPU-accelerated timelines, viewport performance and GPU render engines will be held back while the " + cpu +
+                " has about " + pct + "% spare capacity. A GPU with more compute and VRAM is the upgrade path.";
+        }
+
+        var prefix = r.purpose === "general" ? "If you game occasionally, " : "";
+        var text;
+        if (r.severity === "balanced") {
+            text = "At " + res + ", the " + cpu + " and " + gpu + " are within " + pct +
+                "% of each other, so neither leaves meaningful performance unused. Expect the limit to shift between CPU and GPU from game to game, which is normal. A true 0% result does not exist.";
+        } else if (r.limiter === "CPU") {
+            text = "At " + res + ", the " + cpu + " will cap your frame rate before the " + gpu +
+                " is fully used (estimated GPU load ~" + r.gpuLoad + "%). In CPU-heavy games expect lower 1% lows and less even frame time pacing. " +
+                (r.severity === "severe"
+                    ? "A faster CPU (and possibly a new platform) is the upgrade that will raise FPS; a faster GPU will not."
+                    : "Raising resolution or enabling ray tracing uses the spare GPU capacity at little FPS cost.");
+        } else {
+            text = "At " + res + ", the " + gpu + " is the limit and the " + cpu + " has about " + pct +
+                "% headroom. Being GPU-bound is the preferred state for gaming because frame times stay consistent. " +
+                (r.severity === "severe"
+                    ? "To raise FPS, upgrade the graphics card, lower demanding settings, or enable DLSS/FSR upscaling."
+                    : "DLSS or FSR upscaling, or one lower quality preset, will close most of the gap.");
+        }
+        if (r.purpose === "general") {
+            text = prefix + text.charAt(0).toLowerCase() + text.slice(1) +
+                " For browsing, office work and video playback, any pairing in this list is more than sufficient.";
+        }
+        return text;
+    }
+
+    function memoryNotes(r, ram) {
+        var notes = [];
+        var purpose = r.purpose;
+        if (ram === "8") {
+            notes.push({
+                level: "danger",
+                text: purpose === "gaming"
+                    ? "8GB of RAM is below the minimum for most current games. Expect stutter and asset streaming hitches regardless of your CPU and GPU. Move to 16GB (2 × 8GB, dual-channel) at minimum."
+                    : purpose === "productivity"
+                        ? "8GB of RAM will force constant paging to disk in editing, rendering and development tools. 32GB is the realistic target for workstation use."
+                        : "8GB is workable for light browsing, but many browser tabs plus background apps will exhaust it. 16GB keeps the system responsive."
+            });
+        } else if (ram === "16" && purpose === "productivity") {
+            notes.push({
+                level: "warning",
+                text: "16GB is the bare minimum for 4K video editing and 3D work. Large projects will spill into the page file; 32GB or more gives a much smoother workflow."
+            });
+        } else if (ram === "16" && purpose === "gaming") {
+            notes.push({
+                level: "info",
+                text: "16GB covers most games, though a growing number of recent AAA releases recommend 32GB. Make sure it runs in dual-channel (two sticks) with XMP/EXPO enabled."
+            });
+        }
+        if (purpose !== "general" && r.gpu.vram <= 8 && (r.res.key !== "1080")) {
+            notes.push({
+                level: "warning",
+                text: "The " + r.gpu.name + " has " + r.gpu.vram + "GB of VRAM. At " + r.res.label +
+                    (purpose === "productivity"
+                        ? " large timelines, high-resolution textures and AI models can exceed VRAM and fall back to much slower system memory."
+                        : " some recent games need reduced texture settings to avoid stutter once VRAM fills, independent of the CPU/GPU balance.")
+            });
+        }
+        return notes;
+    }
+
+    function renderNotes(notes) {
+        ui.notes.textContent = "";
+        notes.forEach(function (n) {
+            var p = el("p", "note note-" + n.level);
+            var strong = el("strong", null, n.level === "info" ? "Note: " : "Warning: ");
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(n.text));
+            ui.notes.appendChild(p);
+        });
+        ui.notes.hidden = notes.length === 0;
+    }
+
+    function renderBars(r) {
+        var color = r.severity === "balanced" ? "var(--success)" : r.severity === "moderate" ? "var(--warning)" : "var(--danger)";
+        [["cpu", r.cpuLoad, r.limiter === "CPU"], ["gpu", r.gpuLoad, r.limiter === "GPU"]].forEach(function (row) {
+            var bar = ui[row[0] + "Bar"];
+            bar.style.background = row[2] ? color : "var(--accent-primary)";
+            bar.style.transform = "scaleX(" + row[1] / 100 + ")";
+            ui[row[0] + "Val"].textContent = row[1] + "%";
+            bar.parentNode.setAttribute("aria-valuenow", String(row[1]));
+        });
+    }
+
+    function renderResolutionTable(inputs) {
+        var tbody = ui.resTable;
+        tbody.textContent = "";
+        ["1080", "1440", "uw1440", "2160"].forEach(function (key) {
+            var r = BN.analyze(inputs.cpu, inputs.gpu, key, inputs.purpose);
+            if (!r) return;
+            var tr = el("tr");
+            if (key === inputs.res) tr.className = "current";
+            tr.appendChild(el("td", null, r.res.label + (key === inputs.res ? " (selected)" : "")));
+            tr.appendChild(el("td", null, r.severity === "balanced" ? "Balanced" : r.limiter + "-bound"));
+            tr.appendChild(el("td", "num", r.percent + "%"));
+            tbody.appendChild(tr);
+        });
+    }
+
+    function renderSuggestions(inputs, r) {
+        var box = ui.suggest;
+        box.textContent = "";
+        var s = BN.suggestUpgrades(inputs.cpu, inputs.gpu, inputs.res, inputs.purpose);
+        if (!s.kind || !s.items.length) {
+            box.hidden = true;
+            return;
+        }
+        var title = s.reachesBalance
+            ? "Lowest-tier " + s.kind + "s that balance this pairing at " + r.res.label + ":"
+            : "No " + s.kind + " in our database fully balances this pairing at " + r.res.label + ". Strongest options:";
+        box.appendChild(el("h4", null, "Upgrade path"));
+        box.appendChild(el("p", null, title));
+        var ul = el("ul");
+        s.items.forEach(function (item) {
+            var li = el("li");
+            li.appendChild(el("strong", null, item.part.name));
+            li.appendChild(document.createTextNode(" — " + (item.result.severity === "balanced" ? "balanced" : item.result.limiter + "-bound") + ", " + item.result.percent + "%"));
+            ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        box.hidden = false;
+    }
+
+    function updateUrl(inputs) {
+        if (!window.history || !history.replaceState) return;
+        var q = new URLSearchParams({ cpu: inputs.cpu, gpu: inputs.gpu, res: inputs.res, ram: inputs.ram, use: inputs.purpose });
+        history.replaceState(null, "", "?" + q.toString() + "#calculator");
+    }
+
+    function calculate(opts) {
+        opts = opts || {};
+        var inputs = readInputs();
+        if (!inputs.cpu || !inputs.gpu) {
+            showError(!inputs.cpu && !inputs.gpu ? "Select both a CPU and a GPU." : !inputs.cpu ? "Select a CPU." : "Select a GPU.");
+            (inputs.cpu ? ui.gpu : ui.cpu).focus();
+            return;
+        }
+        var r = BN.analyze(inputs.cpu, inputs.gpu, inputs.res, inputs.purpose);
+        if (!r) {
+            showError("That combination could not be calculated. Please reselect your parts.");
+            return;
+        }
+        showError("");
+
+        ui.section.hidden = false;
+        ui.circle.classList.remove("severe", "moderate", "fine");
+        ui.circle.classList.add(r.severity === "balanced" ? "fine" : r.severity);
+        ui.title.className = "diag-" + r.severity;
+        ui.title.textContent = headline(r);
+        ui.summary.textContent = r.cpu.name + " + " + r.gpu.name + " · " + resLabel(r) + " · " +
+            (r.purpose === "productivity" ? "Productivity" : r.purpose === "general" ? "General use" : "Gaming");
+        ui.text.textContent = diagnosis(r);
+        ui.lean.textContent = r.severity === "balanced"
+            ? "Slight lean: " + r.limiter + "-bound"
+            : r.limiter + " is the limiting component";
+
+        animatePercent(r.percent);
+        renderBars(r);
+        renderNotes(memoryNotes(r, inputs.ram));
+        renderResolutionTable(inputs);
+        renderSuggestions(inputs, r);
+        if (!opts.silent) updateUrl(inputs);
+
+        if (!opts.silent) {
+            ui.section.focus({ preventScroll: true });
+            ui.section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+    }
+
+    function applyParams(params) {
+        var applied = false;
+        function setIf(select, value) {
+            if (!value) return;
+            for (var i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === value) {
+                    select.value = value;
+                    applied = true;
+                    return;
+                }
+            }
+        }
+        setIf(ui.cpu, params.get("cpu"));
+        setIf(ui.gpu, params.get("gpu"));
+        setIf(ui.res, params.get("res"));
+        setIf(ui.ram, params.get("ram"));
+        setIf(ui.purpose, params.get("use"));
+        return applied;
+    }
+
+    function initCalculator() {
+        var form = $("calc-form");
+        if (!form || !BN) return;
+
+        ui = {
+            cpu: $("cpu-select"), gpu: $("gpu-select"), ram: $("ram-select"),
+            res: $("resolution-select"), purpose: $("purpose-select"),
+            error: $("form-error"), section: $("results-section"),
+            circle: $("bottleneck-circle"), percent: $("bottleneck-percentage"),
+            title: $("diagnosis-title"), summary: $("diagnosis-summary"), text: $("diagnosis-text"),
+            lean: $("diagnosis-lean"), notes: $("ram-diagnosis"),
+            cpuBar: $("cpu-bar"), gpuBar: $("gpu-bar"), cpuVal: $("cpu-util-val"), gpuVal: $("gpu-util-val"),
+            resTable: $("res-table-body"), suggest: $("upgrade-suggestions")
+        };
+
+        fillSelect(ui.cpu, BN.cpus, ["AMD", "Intel"]);
+        fillSelect(ui.gpu, BN.gpus, ["NVIDIA", "AMD", "Intel"]);
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            calculate();
+        });
+        [ui.cpu, ui.gpu].forEach(function (s) {
+            s.addEventListener("change", function () { if (ui.cpu.value && ui.gpu.value) showError(""); });
         });
 
-        mainNav.querySelectorAll("a").forEach(link => {
-            link.addEventListener("click", () => {
-                mainNav.classList.remove("active");
+        // "Test this pairing" buttons on build cards
+        document.querySelectorAll("[data-pair-cpu]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                ui.cpu.value = btn.getAttribute("data-pair-cpu");
+                ui.gpu.value = btn.getAttribute("data-pair-gpu");
+                ui.res.value = btn.getAttribute("data-pair-res") || "1440";
+                ui.ram.value = btn.getAttribute("data-pair-ram") || "32";
+                ui.purpose.value = "gaming";
+                calculate();
             });
         });
+
+        // Shared links (?cpu=...&gpu=...) prefill and show the result immediately.
+        if ("URLSearchParams" in window && location.search) {
+            var params = new URLSearchParams(location.search);
+            if (applyParams(params) && ui.cpu.value && ui.gpu.value) calculate({ silent: true });
+        }
     }
 
-    // Scroll Reveal Animations
-    const observerOptions = {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.15
-    };
-
-    const observer = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target); // Optional: Stop observing once revealed
-            }
+    function initYear() {
+        document.querySelectorAll("[data-year]").forEach(function (n) {
+            n.textContent = String(new Date().getFullYear());
         });
-    }, observerOptions);
-
-    document.querySelectorAll(".reveal").forEach(el => {
-        observer.observe(el);
-    });
-});
-
-function calculateBottleneck(cpu, gpu, multis, ram, purpose) {
-    let adjCpuScore = cpu.score / multis.cpuReq;
-    let adjGpuScore = gpu.score / multis.gpuReq;
-
-    // Adjust for Productivity: Requires heavier CPU
-    if (purpose === "productivity") {
-        adjCpuScore = adjCpuScore * 0.9; // CPU effectively weaker for intense workloads
     }
 
-    const ratio = adjCpuScore / adjGpuScore;
-
-    let bottleneckPercent = 0;
-    let bottleneckType = "Balanced";
-    let cpuUtil = 100;
-    let gpuUtil = 100;
-
-    if (ratio < 0.9) {
-        bottleneckType = "CPU";
-        bottleneckPercent = Math.min(((1 - ratio) * 100).toFixed(1), 100);
-        gpuUtil = Math.max((ratio * 100).toFixed(1), 10);
-        cpuUtil = 100;
-    } else if (ratio > 1.1) {
-        bottleneckType = "GPU";
-        const invRatio = 1 / ratio;
-        bottleneckPercent = Math.min(((1 - invRatio) * 100).toFixed(1), 100);
-        cpuUtil = Math.max((invRatio * 100).toFixed(1), 10);
-        gpuUtil = 100;
-    } else {
-        bottleneckType = "Balanced";
-        bottleneckPercent = Math.abs((1 - ratio) * 50).toFixed(1);
-        cpuUtil = 100;
-        gpuUtil = 100;
+    function init() {
+        initNav();
+        initCalculator();
+        initReveal();
+        initYear();
     }
 
-    renderResults(bottleneckType, bottleneckPercent, cpuUtil, gpuUtil, cpu.name, gpu.name, ram, purpose);
-}
-
-function renderResults(type, percent, cpuUtil, gpuUtil, cpuName, gpuName, ram, purpose) {
-    const section = document.getElementById("results-section");
-    const circle = document.getElementById("bottleneck-circle");
-    const percentText = document.getElementById("bottleneck-percentage");
-    const title = document.getElementById("diagnosis-title");
-    const text = document.getElementById("diagnosis-text");
-    const ramWarningWrapper = document.getElementById("ram-diagnosis");
-
-    const cpuBar = document.getElementById("cpu-bar");
-    const gpuBar = document.getElementById("gpu-bar");
-    const cpuVal = document.getElementById("cpu-util-val");
-    const gpuVal = document.getElementById("gpu-util-val");
-
-    section.style.display = "block";
-    setTimeout(() => { section.classList.remove("hidden"); }, 10);
-
-    circle.setAttribute("stroke-dasharray", `${percent}, 100`);
-
-    let count = 0;
-    const target = parseFloat(percent);
-
-    if (window.percentInterval) clearInterval(window.percentInterval);
-
-    window.percentInterval = setInterval(() => {
-        if (count >= target) {
-            clearInterval(window.percentInterval);
-            percentText.textContent = `${target}%`;
-        } else {
-            count += target > 50 ? 2 : 1;
-            if (count > target) count = target;
-            percentText.textContent = `${count.toFixed(0)}%`;
-        }
-    }, 20);
-
-    circle.classList.remove("severe", "moderate", "fine");
-    let colorVar = "";
-
-    let contextStr = purpose === "productivity" ? "For rendering and workstation tasks, " : "For gaming, ";
-
-    if (percent > 20) {
-        circle.classList.add("severe");
-        colorVar = "var(--danger)";
-        title.style.color = colorVar;
-        title.textContent = `Severe ${type} Bottleneck`;
-        if (type === "CPU") {
-            text.textContent = `${contextStr}your ${cpuName} is far too weak for the ${gpuName}. The graphics card is severely underutilized, waiting for the processor.`;
-        } else {
-            text.textContent = `${contextStr}your ${gpuName} is severely limiting your ${cpuName}. To get more frames, you'll need a stronger graphics card or to lower your graphical settings.`;
-        }
-    } else if (percent > 10) {
-        circle.classList.add("moderate");
-        colorVar = "var(--warning)";
-        title.style.color = colorVar;
-        title.textContent = `Moderate ${type} Bottleneck`;
-        text.textContent = `${contextStr}there is a noticeable ${type} bottleneck. Some computing power is being left on the table, but the system is still functional.`;
-    } else {
-        circle.classList.add("fine");
-        colorVar = "var(--success)";
-        title.style.color = colorVar;
-        title.textContent = `Perfect Match`;
-        text.textContent = `Excellent pairing! ${contextStr}your components are working great together. Any bottleneck is negligible.`;
-    }
-
-    // RAM checks
-    ramWarningWrapper.classList.add("hidden");
-    if (ram === "8") {
-        ramWarningWrapper.classList.remove("hidden");
-        ramWarningWrapper.innerHTML = `<strong>⚠️ Warning:</strong> Even if your CPU and GPU match perfectly, 8GB of RAM is not enough for modern ${purpose === 'gaming' ? 'AAA games' : 'productivity tasks'}. You will experience severe stuttering. Upgrade to 16GB immediately.`;
-    } else if (ram === "16" && purpose === "productivity") {
-        ramWarningWrapper.classList.remove("hidden");
-        ramWarningWrapper.innerHTML = `<strong>⚠️ Warning:</strong> While 16GB is fine for gaming, it is generally considered the bare minimum for heavy productivity (video editing, 3D rendering). Consider 32GB for a smoother workflow.`;
-    }
-
-    setTimeout(() => {
-        cpuBar.style.width = `${cpuUtil}%`;
-        gpuBar.style.width = `${gpuUtil}%`;
-        cpuVal.textContent = `${cpuUtil}%`;
-        gpuVal.textContent = `${gpuUtil}%`;
-
-        cpuBar.style.background = cpuUtil == 100 ? colorVar : "var(--accent-primary)";
-        gpuBar.style.background = gpuUtil == 100 ? colorVar : "var(--accent-primary)";
-        if (type === "Balanced" || percent <= 10) {
-            cpuBar.style.background = "var(--success)";
-            gpuBar.style.background = "var(--success)";
-        }
-
-    }, 100);
-
-    setTimeout(() => { section.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 300);
-}
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+})();
